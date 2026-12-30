@@ -1,0 +1,59 @@
+/* Общие эффекты используют тему страницы. Без скриптов весь контент виден. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-old(root) {animation:rm-out .16s ease-in both}
+  ::view-transition-new(root) {animation:rm-enter .3s var(--ease) both}
+  ::view-transition-group(article-cover) {animation-duration:.42s;animation-timing-function:var(--ease)}
+  ::view-transition-image-pair(article-cover) {overflow:hidden;border-radius:14px}
+  ::view-transition-old(article-cover),::view-transition-new(article-cover) {height:100%;object-fit:cover}
+  @keyframes rm-out {to{opacity:0}}
+  @keyframes rm-enter {from{opacity:0;translate:0 6px}}
+  @keyframes rm-rise {from{opacity:.35;translate:0 .32em;clip-path:inset(0 -5% 90%)}to{opacity:1;translate:0 0;clip-path:inset(-20% -5% -25%)}}
+  .hero .ln,.rm-line {animation:rm-rise .58s var(--ease) backwards;animation-delay:var(--delay,0ms)}
+  .rm-line {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+  .hero .ln-2 {--delay:75ms}
+  .hero-role,.hero-copy .lead,.hero-pills .pill,.docdlg[open],.lead-msg.ok:not(:empty),.lead-msg.err:not(:empty) {animation:rm-enter .36s var(--ease) backwards}
+  .hero-role {animation-delay:.12s}
+  .hero-copy .lead {animation-delay:.18s}
+  .hero-pills .pill {animation-delay:var(--delay,.16s)}
+  .hero-bg {overflow:hidden}
+  @supports (animation-timeline:scroll()) {
+    .hero-bg img {animation:rm-depth linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    @keyframes rm-depth {to{translate:0 3vh;scale:1.07}}
+  }
+  .reading-line {position:fixed;inset:0 0 auto;height:3px;z-index:90;pointer-events:none;background:var(--metal-grad);transform-origin:left;transform:scaleX(0)}
+  .stat b {font-variant-numeric:tabular-nums}
+  .post picture {overflow:hidden;border-radius:12px}
+  .post img {transition:scale .55s var(--ease)}
+  .faq summary::after,.faq details[open] summary::after {content:"+";transition:rotate .25s var(--ease)}
+  .faq details[open] summary::after {rotate:45deg;color:var(--accent-ink)}
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    .faq details {interpolate-size:allow-keywords}
+    .faq details::details-content {height:0;overflow:clip;opacity:0;transition:height .3s var(--ease),opacity .24s,content-visibility .3s allow-discrete}
+    .faq details[open]::details-content {height:auto;opacity:1}
+  }
+  .lead-c :is(input,textarea) {transition:box-shadow .22s,border-color .22s}
+  .lead-c :is(input,textarea):focus-visible {box-shadow:0 0 0 5px var(--accent-soft)}
+  .lead-c[data-sending] .lead-btn::before {content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rm-spin .85s linear infinite}
+  @keyframes rm-spin {to{rotate:1turn}}
+  :is(.lead-direct a,.sticky-bar a,.lead-btn,.hero .pill,.btn,.ch,.tile,.post,.case) {transition-property:translate,scale,transform,color,background-color,box-shadow,border-color;transition-duration:.24s;transition-timing-function:var(--ease)}
+  :is(.lead-direct a,.sticky-bar a,.lead-btn:enabled,.hero .pill,.btn,.ch,.tile,.post,.case):active {scale:.975;transition-duration:.09s}
+  .lead-direct svg,.sticky-bar svg,.post .meta,.case .go,.pain-ic,.algo-step::before {transition:translate .28s var(--ease),scale .28s var(--ease)}
+  :is(.lead-direct a,.sticky-bar a):is(:hover,:focus-visible) svg {scale:1.12;translate:0 -1px}
+  .post:is(:hover,:focus-visible) img {scale:1.045}
+  .post:is(:hover,:focus-visible) .meta,.case:is(:hover,:focus-visible) .go {translate:4px 0}
+  @media (hover:hover) and (pointer:fine) {
+    .rm-light {position:relative;isolation:isolate;transition:rotate .32s var(--ease),transform .3s var(--ease),box-shadow .3s,border-color .3s,background-color .3s}
+    .rm-light::after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .28s;
+      background:radial-gradient(230px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 80%)}
+    .rm-light:hover::after {opacity:1}
+    .rm-tilt:hover {rotate:var(--angle,none)}
+    .rm-pull:hover {translate:var(--pull,0 0)}
+    .lead-direct a:hover,.lead-btn:enabled:hover {translate:0 -2px;box-shadow:var(--shadow-sm)}
+    .pair:hover .pain-ic,.algo-step:hover::before {scale:1.07}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reading-line {display:none}
+}

@@ -1,0 +1,131 @@
+/* Заявка «Перезвоните мне» — компактная форма в одну строку (lead-c).
+   Классы lead-* не пересекаются со стилями главной и внутренних страниц. */
+.lead-btn{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;
+  border:1px solid transparent;font:600 15px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s}
+.lead-btn-accent{background:var(--accent,#2F4A7A);color:var(--on-accent,#fff)}.lead-btn-accent:hover{background:var(--accent-hi,#3A5B94)}
+.lead-btn[disabled]{opacity:.6;cursor:default}
+.lead-check{text-transform:none!important;letter-spacing:0!important;color:inherit;display:grid!important;grid-template-columns:20px 1fr;gap:10px;align-items:start;font-weight:400!important;font-size:13px!important;line-height:1.45;margin:4px 0}
+.lead-check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent,#2F4A7A)}
+.lead-check a{color:var(--accent-ink,#2A4370);text-decoration:underline}
+.lead-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead-msg{font-size:14px;margin:4px 0 0;min-height:1.4em}
+.lead-msg.ok{color:#1F6B3A;font-weight:600}.lead-msg.err{color:#A3321F}
+
+/* ---------- компактная заявка в одну строку ---------- */
+.lead-c{border-radius:28px;padding:clamp(20px,2.6vw,32px) clamp(20px,3vw,40px);
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:10px 32px;align-items:center}
+.lead-c-h{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.15;margin:0}
+.lead-c-txt p{margin:6px 0 0;font-size:14px}
+.lead-c-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px}
+.lead-c-row input{height:52px;border-radius:999px;padding:0 20px;font:inherit;font-size:16px;width:100%}
+.lead-c-row .lead-btn-accent{width:auto;margin:0}
+.lead-c .lead-check{grid-column:2;margin:0}
+.lead-c .lead-msg{grid-column:2;margin:0;min-height:0}
+.lead-c .lead-msg:empty{display:none}
+.lead-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead-c input:focus{outline:2px solid var(--accent,#2F4A7A);outline-offset:1px}
+@media (max-width:900px){
+  .lead-c{grid-template-columns:1fr}
+  .lead-c .lead-check,.lead-c .lead-msg{grid-column:1}
+  .lead-c-row{grid-template-columns:1fr 1fr}
+  .lead-c-row .lead-btn-accent{grid-column:1/-1;width:100%}
+}
+@media (max-width:480px){.lead-c-row{grid-template-columns:1fr}}
+/* компактная заявка стоит последней перед подвалом: свой нижний отступ не нужен */
+.lead-sec:has(.lead-c){padding-top:clamp(24px,3vw,40px);padding-bottom:0}
+.lead-c-hours{font-size:13px!important;font-weight:600;color:var(--accent-ink,#2A4370)!important;margin-top:8px!important}
+.lead-c .fill{background:var(--fill-bg,#FBF1DE);color:var(--fill-ink,#7A5520);border-radius:6px;padding:1px 6px;font-weight:500}
+
+/* Вариант 1: необязательное сообщение; только существующая форма обратной связи. */
+.lead-c-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.lead-c-comment,.lead-c-topic,.lead-c-actions{grid-column:2;min-width:0}
+.lead-c-comment{position:relative}
+.lead-c-comment textarea{display:block;width:100%;min-height:118px;resize:vertical;
+  padding:14px 20px 32px;border-radius:24px;border:1px solid var(--line);
+  background:var(--surface-2,#F8F7F5);color:var(--ink,#101A2C);
+  font:inherit;font-size:16px;line-height:1.5}
+.lead-c-comment textarea:focus,.lead-c-topic select:focus{outline:2px solid var(--accent,#2F4A7A);outline-offset:1px}
+.lead-c-comment textarea::placeholder{color:var(--ink-3,#727884);opacity:1}
+.lead-c-count{position:absolute;right:17px;bottom:9px;font-size:12px;
+  font-variant-numeric:tabular-nums;color:var(--ink-3,#727884);pointer-events:none}
+.lead-c-topic select{height:52px;width:100%;border:1px solid var(--line);
+  border-radius:999px;padding:0 20px;background:var(--surface-2,#F8F7F5);
+  color:var(--ink,#101A2C);font:inherit;font-size:16px;cursor:pointer}
+.lead-c-actions{display:flex;justify-content:flex-end}
+.lead-c-actions .lead-btn{min-width:190px}
+@media(max-width:900px){
+  .lead-c-comment,.lead-c-topic,.lead-c-actions{grid-column:1}
+  .lead-c-actions .lead-btn{width:100%}
+}
+@media(max-width:480px){.lead-c-row{grid-template-columns:1fr}}
+
+/* RealtyMinaev 2.0 — исходная палитра «Полночь и шампань» */
+#zayavka{scroll-margin-top:12px}
+.lead-c{align-items:start;gap:22px 5%}
+.lead-c-txt{padding-top:4px}
+.lead-body{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.lead-body>*{grid-column:1!important;min-width:0}
+.lead-body label:not(.lead-check),.lead-direct strong{font-weight:600;font-size:14px;line-height:1.4}
+.lead-body small{font-size:12px;font-weight:400;color:var(--ink-2)}
+.lead-body .lead-c-row input{margin-top:6px;min-width:0;font-weight:400;height:48px;padding-inline:15px}
+.lead-c-row label{min-width:0}
+.lead-body textarea{min-height:88px;padding:12px 16px 27px}
+#contact-error:empty{display:none}
+#contact-error{font-size:14px;color:#A3321F}
+.lead-body [aria-invalid=true]{border-color:#A3321F}
+.lead-direct{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.lead-direct>div{display:flex;gap:8px;flex-wrap:wrap}
+.lead-direct a{border:1px solid var(--line);border-radius:24px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--accent)}
+.lead-direct svg{width:17px;height:17px;color:var(--accent-ink)}
+.lead-direct a:hover{background:var(--accent-soft)}
+.lead-body :is(button,input,textarea,label){scroll-margin-block:110px}
+.lead-body .lead-btn{font-size:15px}
+.sticky-bar:has(.quick-lead){grid-template-columns:1fr repeat(4,auto);gap:6px}
+.sticky-bar a.quick-lead:not(.call){background:var(--accent);color:var(--on-accent);width:auto}
+.sticky-bar:has(.quick-lead) .call{width:50px;padding:0;background:var(--surface);color:var(--accent);border-color:var(--line)}
+.sticky-bar:has(.quick-lead) .call span,.sticky-bar.form-visible{display:none}
+@media(max-width:900px){
+ .lead-c{grid-template-columns:minmax(0,1fr);padding:20px;gap:18px}
+}
+@media(max-width:640px){
+ .lead-direct{flex-direction:column;align-items:flex-start;gap:8px;padding-top:14px}
+ .lead-direct>div{gap:4px}
+ .lead-direct a{padding:0 8px;gap:4px;font-size:12px}
+}
+@media(max-width:525px){
+ .lead-c-row{grid-template-columns:1fr}
+ .lead-c{padding:18px 15px}
+}
+@media(max-width:370px){
+ .sticky-bar:has(.quick-lead) a:not(.quick-lead){width:44px;height:44px}
+ .lead-direct svg{display:none}
+}
+
+/* Тёмная форма */
+#zayavka + .pstrip-sec{margin-top:clamp(32px,5vw,72px)}
+.lead-c--dark .lead-c-h{font-size:clamp(25px,2.7vw,42px);letter-spacing:-.04em}
+.lead-c--dark .lead-c-txt p{font-size:16px;line-height:1.55;margin-top:12px}
+.lead-c--dark .lead-btn{min-height:50px;border-radius:30px}
+.lead-c.lead-c--dark{max-width:820px;margin:auto;grid-template-columns:minmax(0,1fr);background:radial-gradient(ellipse at 100% 0,var(--dark-hi),transparent 80%),var(--dark);color:white;border:1px solid transparent}
+.lead-c.lead-c--dark .lead-c-txt{text-align:center}
+.lead-c--dark :is(.lead-c-h,.lead-c-row label,.lead-direct strong){color:white}
+.lead-c--dark :is(.lead-c-txt p,.lead-body small,.lead-check,.lead-c-count){color:#dbe0e9}
+.lead-c--dark :is(.lead-check a,.lead-direct a,.lead-direct svg,.lead-msg.ok){color:var(--metal-lite)}
+.lead-c--dark :is(.lead-direct,.lead-direct a){border-color:#ffffff40}
+.lead-c--dark .lead-direct a:hover{background:#ffffff14}
+.lead-c--dark .lead-body :is(input:not([type=checkbox]),textarea){background:#ffffff0d;border:1px solid #ffffff4d;color:white;border-radius:14px}
+.lead-c--dark .lead-body :is(input,textarea)::placeholder{color:#c5ccda}
+.lead-c--dark .lead-body :focus-visible{outline:2px solid var(--metal-lite);outline-offset:3px}
+.lead-c--dark .lead-body .lead-btn{background:var(--metal-grad);color:var(--on-metal);width:100%}
+.lead-c--dark :is(#contact-error,.lead-msg.err){color:#ffc7be}
+@media(max-width:600px){.lead-c--dark .lead-c-txt p{font-size:14px}}
+
+/* Сохраняем номер целиком и одинаковый размер парных кнопок. */
+@media(min-width:821px){
+ .hero-actions :is(.btn-tel,.wr-btn){width:174px;height:52px;padding-inline:8px;gap:7px}
+ .hero-actions .btn-tel span{font-size:13.5px}
+}
+@media(min-width:641px){
+ .hdr-act :is(.hdr-tel,.hdr-write){width:174px;height:48px;padding-inline:8px;gap:7px}
+ .hdr-act .hdr-tel span{font-size:13.5px}
+}

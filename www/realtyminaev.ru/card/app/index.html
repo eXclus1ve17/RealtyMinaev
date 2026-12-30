@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Дмитрий Минаев — брокер по недвижимости</title>
+<meta name="description" content="Вторичка, новостройки без комиссии, загородная недвижимость, коммерция под доход. Москва.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://realtyminaev.ru/card/app/">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="realtyminaev.ru">
+<meta property="og:url" content="https://realtyminaev.ru/card/">
+<meta property="og:title" content="Дмитрий Минаев — брокер по недвижимости">
+<meta property="og:description" content="Вторичка · Новостройки без комиссии · Загородная недвижимость · Коммерция под доход">
+<meta property="og:image" content="https://realtyminaev.ru/card/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="../fonts/onest-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{
+    --bg:#0b0a09; --surface:#151311; --line:rgba(214,193,154,.16);
+    --champ:#d6c19a; --champ-hi:#efe2c6; --champ-lo:#a88d5f; --text:#f4efe7; --muted:#8f877b;
+    --ease:cubic-bezier(.22,.8,.24,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{background:var(--bg);color:var(--text);font-family:'Onest',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    min-height:100vh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none}
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .glow i{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;animation:glowIn 2.4s ease 1s forwards}
+  .glow i:nth-child(1){width:380px;height:380px;left:-140px;top:55%;background:radial-gradient(circle,rgba(214,193,154,.16),transparent 70%)}
+  .glow i:nth-child(2){width:320px;height:320px;right:-150px;top:78%;background:radial-gradient(circle,rgba(168,141,95,.14),transparent 70%)}
+  .glow i:nth-child(1){animation:glowIn 2.4s ease 1s forwards, drift1 26s ease-in-out 1s infinite alternate}
+  .glow i:nth-child(2){animation:glowIn 2.4s ease 1.4s forwards, drift2 32s ease-in-out 1.4s infinite alternate}
+  @keyframes glowIn{to{opacity:1}}
+  @keyframes drift1{0%{transform:translate(0,0)}50%{transform:translate(90px,-60px)}100%{transform:translate(40px,-140px)}}
+  @keyframes drift2{0%{transform:translate(0,0)}50%{transform:translate(-80px,-90px)}100%{transform:translate(-30px,-180px)}}
+  .wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:0 0 calc(clamp(16px,3svh,30px) + env(safe-area-inset-bottom));
+    height:100vh;height:100svh;display:flex;flex-direction:column}
+
+  /* ===== Шапка ===== */
+  /* Фото занимает всё место, которое остаётся от кнопок: визитка целиком в одном экране */
+  .hero{position:relative;flex:1 1 auto;min-height:220px;max-height:calc(100vw * 1.125);overflow:hidden}
+  @media (min-width:460px){.hero{max-height:517px}}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block;
+    transform:scale(1.06);animation:heroIn 1.6s var(--ease) forwards}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,0) 20%,rgba(11,10,9,0) 50%,rgba(11,10,9,.88) 82%,var(--bg) 100%)}
+  .mark{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:100px;
+    font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--champ-hi);
+    background:rgba(11,10,9,.35);border:1px solid rgba(239,226,198,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:border-color .3s, background .3s}
+  .mark svg{width:11px;height:11px;opacity:.75}
+  .mark:active{background:rgba(11,10,9,.6)}
+  @media (hover:hover){.mark:hover{border-color:var(--champ)}}
+  .id{position:absolute;left:24px;right:24px;bottom:4px;z-index:2}
+  h1{font-weight:600;font-size:clamp(27px,8.6vw,38px);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+  .nm{display:inline-block}
+  .role{margin-top:12px;font-size:14.5px;color:var(--champ);white-space:nowrap}
+
+  .body{padding:0 24px}
+  .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{position:relative;overflow:hidden;font-size:13px;color:#cfc7ba;padding:7px 12px;border:1px solid var(--line);border-radius:100px;
+    opacity:0;transform:translateY(8px) scale(.97);animation:tagIn .8s var(--ease) forwards;
+    transition:border-color .5s var(--ease), color .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease);cursor:default;user-select:none}
+  .tag:nth-child(1){animation-delay:.5s}.tag:nth-child(2){animation-delay:.62s}.tag:nth-child(3){animation-delay:.74s}.tag:nth-child(4){animation-delay:.86s}
+  .tag::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(100deg,transparent,rgba(239,226,198,.22),transparent);pointer-events:none}
+  .tag.lit,.tag:active{border-color:rgba(214,193,154,.55);color:var(--champ-hi);background:rgba(214,193,154,.07);box-shadow:0 0 18px -6px rgba(214,193,154,.45)}
+  .tag.lit::after{animation:tagSheen .9s var(--ease)}
+  @media (hover:hover){.tag:hover{border-color:rgba(214,193,154,.55);color:var(--champ-hi);background:rgba(214,193,154,.07)} .tag:hover::after{animation:tagSheen .9s var(--ease)}}
+  @keyframes tagIn{to{opacity:1;transform:none}}
+  @keyframes tagSheen{from{left:-70%}to{left:130%}}
+
+  /* ===== Кнопки ===== */
+  .cta{margin-top:26px;display:grid;gap:10px}
+  .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;
+    font-size:16.5px;font-weight:600;letter-spacing:.005em;cursor:pointer;border:0;font-family:inherit;width:100%;color:var(--text);
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, border-color .3s}
+  .btn svg{width:20px;height:20px;position:relative;z-index:1}
+  .btn span{position:relative;z-index:1}
+  .btn:active{transform:scale(.97);transition-duration:.12s}
+  @media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+
+  /* Блик, пробегающий по кнопке */
+  .btn::before{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;z-index:0;
+    background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);
+    transform:skewX(-20deg);opacity:0}
+  .call{background:linear-gradient(180deg,var(--champ-hi) 0%,var(--champ) 60%,#c9b088 100%);color:#16120c;
+    box-shadow:0 10px 30px -12px rgba(214,193,154,.55), inset 0 1px 0 rgba(255,255,255,.6)}
+  .call::before{animation:sheen 4.2s var(--ease) 1.4s infinite}
+  @media (hover:hover){.call:hover{box-shadow:0 16px 40px -12px rgba(214,193,154,.7), inset 0 1px 0 rgba(255,255,255,.6)}}
+  .call .ring{position:relative;z-index:1;display:grid;place-items:center}
+  .call .ring svg{animation:ring 4.2s ease-in-out 2s infinite;transform-origin:50% 50%}
+
+  .write{background:var(--surface);border:1px solid var(--line)}
+  .write::before{background:linear-gradient(100deg,transparent,rgba(214,193,154,.18),transparent)}
+  .write:active::before,.m:active::before{animation:sheen .7s var(--ease)}
+  @media (hover:hover){.write:hover{border-color:rgba(214,193,154,.45)} .write:hover::before{animation:sheen .9s var(--ease)}}
+  .write .chev{transition:transform .4s var(--ease);opacity:.6}
+  .write[aria-expanded="true"]{border-color:rgba(214,193,154,.45)}
+  .write[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  .msgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:hidden;max-height:0;
+    transition:max-height .45s var(--ease)}
+  .msgr.open{max-height:80px}
+  .m{position:relative;overflow:hidden;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-weight:600;font-size:15px;border:1px solid var(--champ-lo);color:var(--champ-hi);
+    opacity:0;transform:translateY(-8px);transition:opacity .35s, transform .45s var(--ease), border-color .3s, background .3s}
+  .m::before{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(100deg,transparent,rgba(214,193,154,.25),transparent)}
+  .msgr.open .m{opacity:1;transform:none}
+  .msgr.open .m:nth-child(2){transition-delay:.06s}
+  @media (hover:hover){.m:hover{border-color:var(--champ);background:rgba(214,193,154,.06)} .m:hover::before{animation:sheen .9s var(--ease)}}
+
+  /* ===== Сохранить контакт ===== */
+  .save{position:relative;display:flex;align-items:center;gap:14px;margin-top:clamp(14px,2.6svh,24px);padding:20px 20px;border-radius:18px;
+    isolation:isolate;overflow:hidden;transition:transform .35s var(--ease)}
+  .save::before{content:"";position:absolute;inset:-60%;z-index:-2;
+    background:conic-gradient(from 0deg,transparent 0deg,var(--champ-hi) 40deg,transparent 90deg,transparent 180deg,var(--champ-lo) 220deg,transparent 270deg);
+    animation:spin 5s linear infinite}
+  .save::after{content:"";position:absolute;inset:1.5px;border-radius:16.5px;z-index:-1;
+    background:radial-gradient(120% 140% at 0% 0%,#211c15 0%,var(--surface) 55%)}
+  .save:active{transform:scale(.98)}
+  @media (hover:hover){.save:hover{transform:translateY(-2px)}}
+  .save .ic{position:relative;flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--champ-hi),var(--champ));color:#16120c}
+  .save .ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--champ);
+    animation:pulse 2.4s var(--ease) infinite}
+  .save .ic svg{width:22px;height:22px}
+  .save .tx{flex:1}
+  .save .t{font-weight:600;font-size:16.5px}
+  .save .s{font-size:13px;color:var(--muted);margin-top:3px}
+  .save .ar{color:var(--champ);animation:chevBeat 2.4s var(--ease) infinite}
+  .save .ar svg{width:24px;height:24px;display:block}
+
+  .icons{display:flex;justify-content:center;gap:48px;margin-top:clamp(14px,2.6svh,26px)}
+  .ico{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;
+    opacity:0;transform:translateY(10px) scale(.92);animation:icoIn .8s var(--ease) forwards}
+  .ico:nth-child(1){animation-delay:.75s}.ico:nth-child(2){animation-delay:.87s}
+  .ico .c{position:relative;overflow:hidden;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(120% 120% at 30% 20%,#221d16 0%,var(--surface) 60%);border:1px solid var(--line);color:var(--champ);
+    box-shadow:0 8px 22px -12px rgba(0,0,0,.8), inset 0 1px 0 rgba(239,226,198,.06);
+    transition:border-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease), transform .35s var(--ease)}
+  .ico .c svg{width:24px;height:24px}
+  .ico .c::after{content:"";position:absolute;top:0;left:-80%;width:60%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(100deg,transparent,rgba(239,226,198,.28),transparent)}
+  .ico .l{font-size:11.5px;color:var(--muted);letter-spacing:.02em;transition:color .4s var(--ease)}
+  .ico:active .c{transform:scale(.92);border-color:var(--champ);color:var(--champ-hi);box-shadow:0 0 24px -6px rgba(214,193,154,.55)}
+  .ico:active .c::after{animation:tagSheen .7s var(--ease)}
+  .ico:active .l{color:var(--champ)}
+  @media (hover:hover){.ico:hover .c{border-color:var(--champ);color:var(--champ-hi);box-shadow:0 0 24px -6px rgba(214,193,154,.5);transform:translateY(-2px)} .ico:hover .c::after{animation:tagSheen .8s var(--ease)} .ico:hover .l{color:var(--champ)}}
+  @keyframes icoIn{to{opacity:1;transform:none}}
+  /* «Написать» в открытом состоянии */
+  .ico .c svg{transition:transform .5s var(--ease)}
+  #write[aria-expanded="true"] .c{border-color:var(--champ);color:var(--champ-hi);box-shadow:0 0 0 4px rgba(214,193,154,.08),0 0 26px -6px rgba(214,193,154,.55)}
+  #write[aria-expanded="true"] .c svg{transform:scale(.9) rotate(-8deg)}
+  #write[aria-expanded="true"] .l{color:var(--champ)}
+  /* Выпадающие мессенджеры */
+  .msgr{display:flex;justify-content:center;gap:10px;max-height:0;overflow:hidden;margin-top:0;
+    transition:max-height .55s var(--ease), margin-top .55s var(--ease)}
+  .msgr.open{max-height:70px;margin-top:20px}
+  .pill{position:relative;overflow:hidden;padding:12px 18px;border-radius:100px;border:1px solid rgba(214,193,154,.35);
+    color:var(--champ-hi);font-size:14.5px;font-weight:500;letter-spacing:.01em;background:rgba(214,193,154,.04);
+    opacity:0;transform:translateY(-14px) scale(.94);filter:blur(4px);
+    transition:opacity .45s var(--ease), transform .55s var(--ease), filter .45s var(--ease), border-color .3s, background .3s, box-shadow .3s}
+  .pill::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(100deg,transparent,rgba(239,226,198,.35),transparent);pointer-events:none}
+  .msgr.open .pill{opacity:1;transform:none;filter:none}
+  .msgr.open .pill::after{animation:tagSheen 1s var(--ease) .35s}
+  .msgr.open .pill:nth-child(1){transition-delay:.05s,.05s,.05s,0s,0s,0s}
+  .msgr.open .pill:nth-child(2){transition-delay:.13s,.13s,.13s,0s,0s,0s}
+  .msgr.open .pill:nth-child(3){transition-delay:.21s,.21s,.21s,0s,0s,0s}
+  .msgr.open .pill:nth-child(2)::after{animation-delay:.43s}.msgr.open .pill:nth-child(3)::after{animation-delay:.51s}
+  .msgr:not(.open) .pill:nth-child(1){transition-delay:.1s}.msgr:not(.open) .pill:nth-child(2){transition-delay:.05s}
+  .pill:active{background:rgba(214,193,154,.12);border-color:var(--champ);box-shadow:0 0 20px -6px rgba(214,193,154,.5);transform:scale(.96)}
+  @media (hover:hover){.pill:hover{background:rgba(214,193,154,.1);border-color:var(--champ);box-shadow:0 0 20px -6px rgba(214,193,154,.45)}}
+  footer{margin-top:clamp(14px,3svh,36px);text-align:center}
+  .domain{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;
+    background:linear-gradient(100deg,var(--champ-lo) 0%,var(--champ-lo) 38%,#fff6e3 50%,var(--champ-lo) 62%,var(--champ-lo) 100%);
+    background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 4.8s ease-in-out 1.8s infinite;transition:letter-spacing .6s var(--ease)}
+  @media (hover:hover){.domain:hover{letter-spacing:.38em}}
+  @keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
+
+  /* ===== Появление ===== */
+  .rise{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) forwards}
+  .d1{animation-delay:.15s}.d2{animation-delay:.28s}.d3{animation-delay:.4s}.d4{animation-delay:.52s}.d5{animation-delay:.64s}.d6{animation-delay:.76s}.d7{animation-delay:.9s}
+
+  @keyframes heroIn{to{transform:scale(1)}}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes sheen{0%{left:-60%;opacity:0}10%{opacity:1}35%{left:130%;opacity:1}36%,100%{left:130%;opacity:0}}
+  @keyframes ring{0%,86%,100%{transform:rotate(0)}88%{transform:rotate(-14deg)}90%{transform:rotate(12deg)}92%{transform:rotate(-10deg)}94%{transform:rotate(8deg)}96%{transform:rotate(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+  @keyframes chevBeat{0%{transform:translateX(0);color:var(--champ);filter:none}14%{transform:translateX(5px);color:var(--champ-hi);filter:drop-shadow(0 0 6px rgba(214,193,154,.6))}40%,100%{transform:translateX(0);color:var(--champ);filter:none}}
+  @keyframes plusPulse{0%,100%{transform:scale(1);color:var(--champ);filter:none}50%{transform:scale(1.12);color:var(--champ-hi);filter:drop-shadow(0 0 6px rgba(214,193,154,.55))}}
+  @keyframes nudge{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(4px)}}
+
+
+  /* ===== Мини-приложение: три раздела и панель вкладок ===== */
+  html,body{height:100%}
+  body{overflow:hidden}
+  #app{position:relative;z-index:1;width:100%;max-width:460px;height:100vh;height:var(--tg-viewport-stable-height,100svh);display:flex;flex-direction:column}
+  .scr{position:relative;flex:1;min-height:0}
+  .pane{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+  .pane.on{display:block}
+  #p-card{overflow:hidden}
+  #p-card .wrap{height:100%;padding-bottom:32px}
+  #p-card footer{margin-top:clamp(10px,2svh,22px)}
+  .tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1d1a16;background:rgba(14,12,11,.92);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:4px 6px calc(6px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px)))}
+  .tab{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);
+    font:500 11.5px 'Onest',sans-serif;border-radius:10px;cursor:pointer;-webkit-appearance:none;transition:color .35s var(--ease)}
+  .tab svg{width:21px;height:21px;transition:transform .4s var(--ease)}
+  .tab[aria-selected="true"]{color:var(--champ-hi)}
+  .tab[aria-selected="true"] svg{transform:translateY(-2px) scale(1.08)}
+  .tab.t-lead{color:var(--champ-hi);justify-content:flex-end;padding-bottom:4px}
+  .orb{position:relative;width:54px;height:54px;margin-top:-26px;margin-bottom:2px;border-radius:50%;display:grid;place-items:center;color:#16120c;
+    background:linear-gradient(180deg,var(--champ-hi),var(--champ) 62%,#c6ad84);box-shadow:0 10px 26px -8px rgba(214,193,154,.8),0 0 0 5px #0e0c0b,inset 0 1px 0 rgba(255,255,255,.6);
+    animation:orbGlow 3.2s ease-in-out infinite;transition:transform .35s var(--ease)}
+  .orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--champ);opacity:0;animation:orbRing 3.2s var(--ease) infinite}
+  .tab.t-lead svg{width:24px;height:24px;transform:none}
+  .tab.t-lead[aria-selected="true"] .orb{transform:translateY(-3px) scale(1.05)}
+  @keyframes orbGlow{50%{box-shadow:0 12px 32px -6px rgba(239,226,198,.95),0 0 0 5px #0e0c0b,inset 0 1px 0 rgba(255,255,255,.6)}}
+  @keyframes orbRing{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.35);opacity:0}}
+  .tab:focus-visible{outline:2px solid var(--champ);outline-offset:-2px}
+  .tabs .bar{position:absolute;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--champ-lo),var(--champ-hi),var(--champ-lo));
+    box-shadow:0 0 12px rgba(239,226,198,.7);transition:left .5s var(--ease),width .5s var(--ease)}
+
+  /* Появление разделов */
+  .pane.on .stag > *{animation:riseIn .7s var(--ease) both}
+  .pane.on .stag > :nth-child(2){animation-delay:.05s}.pane.on .stag > :nth-child(3){animation-delay:.1s}.pane.on .stag > :nth-child(4){animation-delay:.15s}
+  .pane.on .stag > :nth-child(5){animation-delay:.2s}.pane.on .stag > :nth-child(6){animation-delay:.25s}.pane.on .stag > :nth-child(7){animation-delay:.3s}
+  .pane.on .stag > :nth-child(8){animation-delay:.35s}.pane.on .stag > :nth-child(9){animation-delay:.4s}.pane.on .stag > :nth-child(n+10){animation-delay:.45s}
+
+  /* Услуги и вопросы */
+  .sec{padding:18px 16px 96px}
+  .sec h2{margin:0 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--champ);font-weight:500}
+  .sec .acc + h2{margin-top:24px}
+  .acc{display:grid;gap:7px}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;transition:border-color .3s var(--ease)}
+  details[open]{border-color:rgba(214,193,154,.45)}
+  summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:12px;-webkit-tap-highlight-color:transparent}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid var(--champ);border-bottom:1.5px solid var(--champ);transform:rotate(45deg) translateY(-2px);transition:transform .35s var(--ease)}
+  details[open] > summary::after{transform:rotate(225deg) translateY(-2px)}
+  summary:focus-visible{outline:2px solid var(--champ);outline-offset:-2px}
+  .ans{padding:0 14px 13px;font-size:14px;line-height:1.55;color:#d4ccbf}
+  .ans p{margin:0 0 8px}.ans p:last-child{margin:0}
+  details[open] > .ans, details[open] > .qs{animation:open .5s var(--ease)}
+  @keyframes open{from{opacity:0;transform:translateY(-6px)}}
+  .qs{display:grid;gap:5px;padding:0 8px 8px}
+  .qs details{background:#100e0b;border-radius:11px}
+  .qs summary{font-size:14px;font-weight:400}
+  .cta{position:sticky;bottom:0;padding:12px 16px 34px;background:linear-gradient(180deg,rgba(11,10,9,0),var(--bg) 40%)}
+  .sec + .cta{margin-top:-84px}
+
+  /* Золотая кнопка с бегущей кромкой */
+  .gold{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:0;border-radius:15px;
+    font:600 16px 'Onest',sans-serif;color:#16120c;cursor:pointer;-webkit-appearance:none;
+    background:linear-gradient(180deg,var(--champ-hi),var(--champ) 62%,#c6ad84);box-shadow:0 14px 34px -16px rgba(214,193,154,.85),inset 0 1px 0 rgba(255,255,255,.6);
+    animation:goldGlow 3.2s ease-in-out infinite;transition:transform .2s var(--ease)}
+  .gold::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:sheen 4.2s var(--ease) 1.2s infinite}
+  .gold:active{transform:scale(.97)}
+  .gold[disabled]{opacity:.7}
+  @keyframes goldGlow{50%{box-shadow:0 14px 42px -12px rgba(239,226,198,.95),inset 0 1px 0 rgba(255,255,255,.6)}}
+
+  /* Окно звонка — если Telegram не пропустил звонок напрямую */
+  .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,3,.6);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .3s ease}
+  .sheet[hidden]{display:none}
+  .sh-box{width:100%;max-width:460px;padding:22px 20px calc(18px + max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px)));border-radius:24px 24px 0 0;
+    background:linear-gradient(180deg,#1b1712,#100e0b);border-top:1px solid rgba(214,193,154,.35);display:grid;gap:10px;text-align:center;animation:sheetUp .45s var(--ease)}
+  .sh-cap{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
+  .sh-num{font-size:30px;font-weight:600;letter-spacing:.01em;margin:2px 0 8px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+  .sh-copy,.sh-close{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 15px 'Onest',sans-serif;cursor:pointer}
+  .sh-close{border:0;background:none;color:var(--muted)}
+  @keyframes fade{from{opacity:0}}
+  @keyframes sheetUp{from{transform:translateY(100%)}}
+
+  /* Заявка — помещается в один экран */
+  .form{padding:14px 16px 0;display:flex;flex-direction:column;gap:12px;min-height:100%}
+  .sendbar{margin-top:auto;position:sticky;bottom:0;padding:10px 0 34px;background:linear-gradient(180deg,rgba(11,10,9,0),var(--bg) 30%);display:grid;gap:8px}
+  .fh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .form h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+  .form .sub{margin:0;color:var(--muted);font-size:12.5px}
+  .lbl{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .chip{position:relative;overflow:hidden;border:1px solid var(--line);background:none;color:#d8d0c2;border-radius:100px;padding:8px 4px;font:500 13px 'Onest',sans-serif;cursor:pointer;-webkit-appearance:none;transition:all .3s var(--ease);white-space:nowrap}
+  .chip[aria-pressed="true"]{background:rgba(214,193,154,.14);border-color:var(--champ);color:var(--champ-hi);box-shadow:0 0 18px -6px rgba(214,193,154,.6)}
+  .chip[aria-pressed="true"]::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;transform:skewX(-20deg);background:linear-gradient(100deg,transparent,rgba(239,226,198,.35),transparent);animation:chipSheen .8s var(--ease)}
+  @keyframes chipSheen{to{left:130%}}
+  /* Заявка в два слоя: сначала «Купить / Продать / Другое», затем тип недвижимости */
+  .chips.two{grid-template-columns:1fr 1fr}
+  .step2{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-12px;transition:grid-template-rows .5s var(--ease),opacity .4s var(--ease),margin-top .5s var(--ease)}
+  .step2 > div{overflow:hidden;min-height:0}
+  .step2.on{grid-template-rows:1fr;opacity:1;margin-top:0}
+  .step2.on .chip{animation:chipIn .5s var(--ease) both}
+  .step2.on .chip:nth-child(2){animation-delay:.05s}.step2.on .chip:nth-child(3){animation-delay:.1s}.step2.on .chip:nth-child(4){animation-delay:.15s}
+  @keyframes chipIn{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+  .lbl b{font-weight:500;color:var(--champ)}
+  .fld{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:0 14px;font:400 16px 'Onest',sans-serif;
+    transition:border-color .3s var(--ease),box-shadow .3s var(--ease);-webkit-appearance:none}
+  .fld::placeholder{color:#6f685d}
+  .fld:focus{outline:none;border-color:var(--champ);box-shadow:0 0 0 4px rgba(214,193,154,.1)}
+  .prow{display:flex;gap:8px}
+  .prow .fld{flex:1;min-width:0}
+  .share{display:none;flex:none;align-items:center;gap:6px;height:46px;padding:0 12px;border-radius:13px;border:1px solid var(--champ-lo);background:rgba(214,193,154,.06);color:var(--champ-hi);
+    font:500 13px 'Onest',sans-serif;cursor:pointer;-webkit-appearance:none;transition:all .3s var(--ease)}
+  .share svg{width:16px;height:16px}
+  .share.on{display:flex}
+  .share.got{border-color:var(--champ);background:rgba(214,193,154,.14)}
+  textarea.fld{height:64px;padding:11px 14px;resize:none;line-height:1.4;display:block}
+  @media (max-height:680px){
+    .form{gap:9px;padding-top:10px}.form h2{font-size:20px}.lbl{margin-bottom:4px}
+    .form{gap:7px}.chip{padding:6px 4px}.fld,.share{height:40px}textarea.fld{height:40px;padding:9px 14px}
+    .lbl{font-size:11.5px;margin-bottom:3px}.chk{font-size:11.5px;line-height:1.35}
+    .sendbar{padding:4px 0 28px}.gold{height:48px}
+  }
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;color:#bdb5a7;cursor:pointer}
+  .chk input{flex:none;margin:1px 0 0;width:20px;height:20px;accent-color:var(--champ)}
+  .chk a{color:var(--champ-hi);text-decoration:underline;text-decoration-color:var(--champ-lo);text-underline-offset:2px}
+  .err{color:#e7a08f;font-size:12.5px;text-align:center}
+  .err:empty{display:none}
+  .done{display:none;padding:56px 24px 32px;text-align:center}
+  .done.on{display:block}
+  .done .ring{position:relative;width:78px;height:78px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;color:var(--champ-hi);animation:pop .6s var(--ease)}
+  .done .ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,var(--champ-hi),var(--champ-lo),var(--champ-hi));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+  .done .ring svg{width:40px;height:40px}
+  .done .ring path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .7s var(--ease) .25s forwards}
+  .done h2{margin:0;font-size:23px;font-weight:600;animation:riseIn .7s var(--ease) .35s both}
+  .done p{color:var(--muted);font-size:14.5px;line-height:1.55;animation:riseIn .7s var(--ease) .45s both}
+  .done .again{margin-top:8px;height:46px;padding:0 22px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 15px 'Onest',sans-serif;cursor:pointer;animation:riseIn .7s var(--ease) .55s both}
+  @keyframes pop{from{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rise,.tag,.ico{opacity:1;transform:none}.hero img{transform:none}.glow i{opacity:1}
+  }
+
+  /* Услуги — компактные плашки в 2 ряда */
+  .tags{margin-top:clamp(12px,2svh,18px);gap:6px}
+  .tag{font-size:12px;padding:6px 10px;letter-spacing:-.005em}
+  @media (max-width:389px){.body{padding:0 20px}.tag{font-size:11.5px;padding:6px 9px}}
+  /* Подсказка для iPhone: всплывает над кнопкой «Сохранить контакт», пока открывается карточка */
+  .savebox{position:relative;margin-top:clamp(16px,2.8svh,26px)}
+  .tip{position:absolute;left:0;right:0;bottom:calc(100% + 12px);z-index:5;padding:13px 16px 13px 14px;border-radius:16px;isolation:isolate;
+    display:flex;gap:12px;align-items:center;color:var(--text);pointer-events:none;
+    opacity:0;transform:translateY(12px) scale(.94);transform-origin:30px 120%;filter:blur(6px);
+    transition:opacity .45s var(--ease),transform .6s var(--ease),filter .45s var(--ease)}
+  .tip::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;
+    background:conic-gradient(from var(--a,0deg),rgba(168,141,95,.35) 0deg,var(--champ-hi) 50deg,rgba(168,141,95,.35) 110deg,rgba(168,141,95,.35) 360deg)}
+  .tip::after{content:"";position:absolute;inset:1.2px;border-radius:15px;z-index:-1;
+    background:radial-gradient(120% 160% at 0% 0%,#2a2219 0%,#17140f 60%);box-shadow:0 22px 50px -20px rgba(0,0,0,.95)}
+  .tip .arrow{position:absolute;left:24px;bottom:-6px;width:12px;height:12px;transform:rotate(45deg);z-index:-1;
+    background:#17140f;border-right:1.2px solid rgba(214,193,154,.55);border-bottom:1.2px solid rgba(214,193,154,.55)}
+  .tip .num{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:#16120c;
+    background:linear-gradient(180deg,var(--champ-hi),var(--champ));box-shadow:0 0 0 0 rgba(214,193,154,.5)}
+  .tip .tx{font-size:14px;line-height:1.35}
+  .tip .tx small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+  .tip .tx b{color:var(--champ-hi);font-weight:600;white-space:nowrap}
+  .tip .tx > *{opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+  .tip .alt{color:var(--champ-hi);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .tip.show{opacity:1;transform:none;filter:none;pointer-events:auto}
+  .tip.show::before{animation:trace 1.6s var(--ease) .1s both}
+  .tip.show .num{animation:numPop .7s var(--ease) .2s both, ping 1.8s var(--ease) .9s 2}
+  .tip.show .tx > *{opacity:1;transform:none}
+  .tip.show .tx > :nth-child(1){transition-delay:.15s}.tip.show .tx > :nth-child(2){transition-delay:.27s}
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @keyframes trace{from{--a:-120deg}to{--a:300deg}}
+  @keyframes numPop{from{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}to{transform:none}}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(214,193,154,.5)}100%{box-shadow:0 0 0 12px rgba(214,193,154,0)}}
+  /* Золотая полоса загрузки по низу кнопки, пока открывается карточка */
+  .save .prog{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;overflow:hidden;opacity:0;transition:opacity .3s}
+  .save .prog i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--champ-lo),var(--champ-hi));box-shadow:0 0 10px rgba(239,226,198,.8)}
+  .save.loading .prog{opacity:1}
+  .save.loading .prog i{animation:load 1.7s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes load{to{transform:scaleX(1)}}
+
+  /* Вариант 2: тонкая полоса «Сохранить контакт» и две половинки под ней */
+  .save.slim{padding:9px 16px 9px 9px;gap:12px}
+  .save.slim .ic{flex:0 0 34px;height:34px}
+  .save.slim .ic svg{width:17px;height:17px}
+  .save.slim .t{flex:1;font-size:16px}
+  .save.slim .ar svg{width:20px;height:20px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;animation:rise .9s var(--ease) .64s both}
+  .half{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;height:50px;border-radius:14px;
+    border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,#1d1913 0%,var(--surface) 60%);color:var(--text);
+    font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;-webkit-appearance:none;
+    transition:border-color .35s var(--ease),transform .25s var(--ease),box-shadow .35s var(--ease)}
+  .half svg{width:18px;height:18px;color:var(--champ)}
+  .half::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-20deg);
+    background:linear-gradient(100deg,transparent,rgba(239,226,198,.22),transparent)}
+  .half:active{transform:scale(.97);border-color:var(--champ)}
+  .half:active::after{animation:tagSheen .7s var(--ease)}
+  @media (hover:hover){.half:hover{border-color:rgba(214,193,154,.55)} .half:hover::after{animation:tagSheen .8s var(--ease)}}
+  #write[aria-expanded="true"]{border-color:var(--champ);box-shadow:0 0 22px -8px rgba(214,193,154,.55)}
+  .msgr.open{margin-top:12px}
+  #p-lead{--bg:#111A2B;--surface:#1C2840;--line:rgba(255,255,255,.2);--champ:#D6BC8A;--champ-hi:#FFF5E0;--champ-lo:#9C7E4C;--text:#FFFFFF;--muted:#DDE1E8;background:var(--bg);color:var(--text)}
+  #p-lead .sendbar{position:static;background:none;margin:0;padding:0}
+  #p-lead :is(.chk,.lbl){color:var(--muted)}
+  #p-lead .fld::placeholder{color:var(--muted)}
+  #p-lead .gold{background:linear-gradient(135deg,#E9D6AE,#B89862);color:#1C1608}
+  .mini-direct{padding:14px 0 34px;border-top:1px solid var(--line);font-size:14px}
+  .mini-direct>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .mini-direct a{display:grid;place-items:center;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:24px;color:var(--champ-hi);font-size:13px}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div id="app">
+  <div class="scr">
+  <section class="pane on" id="p-card" aria-label="Визитка">
+<main class="wrap">
+  <header class="hero">
+    <img src="../portrait.jpg" alt="Дмитрий Минаев" width="720" height="900">
+    <div class="id"><div class="nm">
+      <h1 class="rise d1" id="name">Дмитрий Минаев</h1>
+      <div class="role rise d2" id="role">Брокер по недвижимости · Москва</div>
+    </div></div>
+  </header>
+
+  <div class="body">
+    <div class="tags">
+      <span class="tag">Вторичное жилье</span>
+      <span class="tag">Новостройки без комиссии</span>
+      <span class="tag">Загородная недвижимость</span>
+      <span class="tag">Коммерция под доход</span>
+    </div>
+    <div class="savebox rise d4">
+    <div class="tip" id="tip" role="status" aria-live="polite"><span class="arrow"></span><span class="num">i</span>
+      <span class="tx"><small>Сейчас откроется карточка контакта</small><span>Внизу нажмите <b>«Создать новый контакт»</b></span></span></div>
+    <a class="save slim" href="https://realtyminaev.ru/card/minaev.vcf" data-save>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <span class="t">Сохранить контакт</span>
+      <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+      <span class="prog" aria-hidden="true"><i></i></span>
+    </a>
+    </div>
+    <div class="contact">
+      <div class="duo">
+        <a class="half" href="tel:+79263977775" data-call><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Позвонить</span></a>
+        <button class="half" id="write" type="button" aria-expanded="false" aria-controls="msgr"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.6-1.8c1.2.4 2.6.6 4 .6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg><span>Написать</span></button>
+      </div>
+      <div class="msgr" id="msgr" aria-hidden="true">
+        <a class="pill" href="https://t.me/RealtyMinaev" target="_blank" rel="noopener" tabindex="-1">Telegram</a>
+        <a class="pill" href="https://wa.me/79263977775" target="_blank" rel="noopener" tabindex="-1">WhatsApp</a>
+        <a class="pill" href="https://max.ru/u/f9LHodD0cOIltzRMQJNb39zW9yZ9WcLlab7stUpLHNshn4GacqhY7h7xSKM" target="_blank" rel="noopener" tabindex="-1">MAX</a>
+      </div>
+    </div>
+    <footer class="rise d6"><a class="domain" href="https://realtyminaev.ru/">realtyminaev.ru</a></footer>
+  </div>
+</main>
+  </section>
+
+  <section class="pane" id="p-svc" aria-label="Услуги и частые вопросы">
+    <div class="sec">
+      <h2>Услуги</h2><div class="acc stag" id="svc"></div>
+      <h2>Частые вопросы</h2><div class="acc stag" id="faq"></div>
+    </div>
+    <div class="cta"><button class="gold" type="button" data-tab="lead">Оставить заявку</button></div>
+  </section>
+
+  <section class="pane" id="p-lead" aria-label="Заявка">
+    <form class="form stag" id="form" novalidate>
+      <div class="fh"><h2>Оставить заявку</h2></div>
+      <div><label class="lbl" for="f-phone">Телефон</label>
+        <div class="prow"><input class="fld" id="f-phone" type="tel" required name="phone" inputmode="tel" maxlength="30" placeholder="+7 ___ ___-__-__" autocomplete="tel">
+        <button class="share" type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5c.3-1.4-.5-2-1.5-1.4zM8.6 13.7l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.5-1.6-5z"/></svg><span>Из Telegram</span></button></div></div>
+      <div><label class="lbl" for="f-name">Имя (по желанию)</label><input class="fld" id="f-name" name="name" maxlength="60" autocomplete="name"></div>
+      <div><label class="lbl" for="f-comment">Вопрос или детали сделки (по желанию)</label><textarea class="fld" id="f-comment" name="comment" maxlength="1000"></textarea></div>
+      <label class="chk"><input type="checkbox" id="f-consent"><span>Согласен на <a href="https://realtyminaev.ru/soglasie/" target="_blank" rel="noopener">обработку персональных данных</a> и их передачу через Telegram (серверы за рубежом). <a href="https://realtyminaev.ru/politika-konfidencialnosti/" target="_blank" rel="noopener">Политика</a></span></label>
+      <div class="sendbar"><div class="err" id="err" role="alert"></div><button class="gold" type="submit" id="send">Отправить заявку</button></div>
+      <div class="mini-direct"><strong>Написать напрямую</strong><div><a href="https://t.me/RealtyMinaev" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79263977775" target="_blank" rel="noopener">WhatsApp</a><a href="https://max.ru/u/f9LHodD0cOIltzRMQJNb39zW9yZ9WcLlab7stUpLHNshn4GacqhY7h7xSKM" target="_blank" rel="noopener">MAX</a></div></div>
+    </form>
+    <div class="done" id="done" role="status">
+      <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Заявка отправлена</h2>
+      <p>Перезвоню в течение часа в рабочее время.<br>Позвоню с номера +7 926 397-77-75</p>
+      <button class="again" type="button" data-tab="card">Готово</button>
+    </div>
+  </section>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Разделы"><span class="bar" id="bar"></span>
+    <button class="tab" role="tab" data-tab="card" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14 10h4M14 13h3"/></svg>Визитка</button>
+    <button class="tab t-lead" role="tab" data-tab="lead" aria-selected="false"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M9.5 12.5h6M9.5 16h4"/></svg></span>Заявка</button>
+    <button class="tab" role="tab" data-tab="svc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>Услуги и вопросы</button>
+  </nav>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-num" hidden>
+  <div class="sh-box">
+    <div class="sh-cap">Мой номер</div>
+    <div class="sh-num" id="sh-num">+7 926 397-77-75</div>
+    <a class="gold" id="sh-call" href="https://realtyminaev.ru/card/call/">Позвонить</a>
+    <button class="sh-copy" type="button" id="sh-copy">Скопировать номер</button>
+    <button class="sh-close" type="button" id="sh-close">Закрыть</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var n = document.getElementById('name'), r = document.getElementById('role');
+    function tw(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().width; }
+    function fit() {
+      r.style.letterSpacing = '0px'; r.style.marginRight = '0px';
+      var ls = (tw(n) - tw(r)) / (r.textContent.length - 1);
+      r.style.letterSpacing = ls + 'px'; r.style.marginRight = (-ls) + 'px';
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+  })();
+  (function () {
+    function tick(ms) { try { var tg = window.Telegram && Telegram.WebApp; if (tg && tg.initData && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred(ms > 8 ? 'medium' : 'light'); } else if (navigator.vibrate) { navigator.vibrate(ms || 10); } } catch (e) {} }
+    document.querySelectorAll('.save, .half, .pill').forEach(function (el) {
+      el.addEventListener('click', function () { tick(12); });
+    });
+    document.querySelectorAll('.tag').forEach(function (t) {
+      t.addEventListener('click', function () {
+        tick(6); t.classList.remove('lit'); void t.offsetWidth; t.classList.add('lit');
+        clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('lit'); }, 1400);
+      });
+    });
+  })();
+
+  (function () {
+    var b = document.getElementById('write'), m = document.getElementById('msgr');
+    var pills = m.querySelectorAll('.pill');
+    function set(open) {
+      b.setAttribute('aria-expanded', open);
+      m.classList.toggle('open', open);
+      m.setAttribute('aria-hidden', !open);
+      pills.forEach(function (p) { p.tabIndex = open ? 0 : -1; });
+    }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      set(b.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (b.getAttribute('aria-expanded') === 'true' && !m.contains(e.target)) set(false);
+    });
+  })();
+  (function () {
+    var tg = window.Telegram && Telegram.WebApp;
+    if (!tg || !tg.initData) return;               // открыто не в Telegram — обычная страница
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor('#0b0a09'); tg.setBackgroundColor('#0b0a09'); } catch (e) {}
+    try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.hasAttribute('data-save')) return;
+      var url = a.getAttribute('href');
+      if (/^https:\/\/t\.me\//.test(url)) { e.preventDefault(); tg.openTelegramLink(url); }
+      else if (/^https?:\/\//.test(url)) { e.preventDefault(); tg.openLink(url); }
+    }, true);
+  })();
+</script>
+<script>
+  // Сохранение контакта.
+  // iPhone в Safari: подсказка над кнопкой, через 1,7 с открывается карточка контакта.
+  // iPhone во встроенном браузере (Telegram, Instagram, Chrome и др.): они скачивают .vcf в «Файлы»,
+  // поэтому открываем карточку в Safari (x-safari-https://, iOS 17+). Не открылось — предлагаем
+  // получить контакт в Telegram через бота. Android и компьютер скачивают файл сразу.
+  (function () {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+    var inapp = ios && !tg && (!!window.TelegramWebviewProxy || /CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|Instagram|FBAN|FBAV|VKClient|OKApp|Line\//.test(ua) || !/Safari\//.test(ua));
+    var BOT = 'https://t.me/RealtyMinaev_bot?start=contact';
+    var tip = document.getElementById('tip'), small = tip.querySelector('small'), main = tip.querySelector('.tx > span');
+    var a = document.querySelector('[data-save]'), timer, hide, left = false;
+    var vcf = new URL(a.getAttribute('href'), location.href).href;
+    function text(s, m) { small.textContent = s; main.innerHTML = m; }
+    function close() { tip.classList.remove('show'); }
+    function show(ms) { tip.classList.add('show'); clearTimeout(hide); hide = setTimeout(close, ms || 9000); }
+    function done() { clearTimeout(timer); a.classList.remove('loading'); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; });
+    window.addEventListener('pagehide', function () { left = true; });
+    function fallback() {
+      if (left) return;
+      text('Не открылось?', '<a class="alt" href="' + BOT + '">Получить контакт в Telegram</a> — придёт карточкой в чат');
+      show(15000);
+    }
+    function open() {
+      done();
+      if (tg && !ios) { tg.openLink(vcf); return; }
+      if (inapp || tg) { left = false; location.href = 'x-safari-' + vcf; setTimeout(fallback, 2500); return; }
+      location.href = vcf;
+    }
+    // В мини-приложении Telegram не открывает Safari и карточку контакта: бот присылает карточку в чат
+    // (contact.php проверяет подпись Telegram), приложение закрывается — в чате кнопка «Добавить».
+    var busy = false;
+    function toChat(retried) {
+      busy = true; a.classList.add('loading');
+      text('Пришлю карточку контакта в чат', 'Там нажмите <b>«Добавить»</b>'); show(12000);
+      var fd = new FormData(); fd.append('initData', tg.initData);
+      fetch('../../contact.php', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.ok) {
+          done(); busy = false;
+          text('Карточка в чате ✓', 'Нажмите <b>«Добавить»</b> под ней');
+          try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
+          setTimeout(function () { tg.close(); }, 1400);
+          return;
+        }
+        if (j.error === 'forbidden' && !retried && tg.requestWriteAccess) {  // клиент ещё не запускал бота
+          return tg.requestWriteAccess(function (ok) { busy = false; done(); if (ok) toChat(true); else tg.openTelegramLink(BOT); });
+        }
+        throw new Error(j.error);
+      }).catch(function () { busy = false; done(); tg.openTelegramLink(BOT); });
+    }
+    a.addEventListener('click', function (e) {
+      if (tg) { e.preventDefault(); if (!busy) toChat(false); return; }
+      if (!ios) return;                                          // Android и компьютер — обычное скачивание
+      e.preventDefault();
+      if (a.classList.contains('loading')) return open();        // повторное нажатие — сразу
+      if (tg && !ios) text('Откроется браузер', 'Затем телефон предложит <b>добавить контакт</b>');
+      else if (inapp || tg) text('Карточка откроется в Safari', 'Внизу нажмите <b>«Создать новый контакт»</b>');
+      show(); a.classList.add('loading');
+      timer = setTimeout(open, 1700);
+    });
+    document.addEventListener('click', function (e) { if (!a.contains(e.target) && !tip.contains(e.target)) close(); });
+  })();
+</script>
+<script>
+  // Разделы мини-приложения: Визитка · Услуги и вопросы · Заявка.
+  // Раздел при открытии: ?tab=… (кнопки в чате с ботом) или startapp=… (ссылка t.me/RealtyMinaev_bot?startapp=lead).
+  (function () {
+    var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+    var NAMES = { card: 'card', svc: 'svc', services: 'svc', faq: 'svc', lead: 'lead' };
+    var panes = { card: 'p-card', svc: 'p-svc', lead: 'p-lead' };
+    var bar = document.getElementById('bar');
+    function haptic(kind) { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+    function show(k) {
+      k = NAMES[k] || 'card';
+      Object.keys(panes).forEach(function (p) { document.getElementById(panes[p]).classList.toggle('on', p === k); });
+      document.querySelectorAll('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === k); });
+      document.getElementById(panes[k]).scrollTop = 0;
+      var t = document.querySelector('.tab[data-tab="' + k + '"]');
+      if (t) { bar.style.left = (t.offsetLeft + t.offsetWidth * .25) + 'px'; bar.style.width = k === 'lead' ? '0px' : (t.offsetWidth * .5) + 'px'; }
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-tab]');
+      if (b) { haptic(); show(b.dataset.tab); }
+    });
+    var start = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tab') || 'card';
+    show(start);
+    window.addEventListener('resize', function () { var a = document.querySelector('.tab[aria-selected="true"]'); if (a) show(a.dataset.tab); });
+
+    // Услуги и вопросы — тексты из бота (data.json собирает manage.py export-app)
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function paras(t) { return String(t).split(/\n\s*\n/).map(function (x) { return '<p>' + esc(x.trim()).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
+    function item(title, body) { return '<details><summary>' + esc(title) + '</summary>' + body + '</details>'; }
+    fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      document.getElementById('svc').innerHTML = d.services.map(function (x) { return item(x.title, '<div class="ans">' + paras(x.text) + '</div>'); }).join('');
+      document.getElementById('faq').innerHTML = d.faq.map(function (c) {
+        return item(c.title, '<div class="qs">' + c.q.map(function (x) { return item(x.q, '<div class="ans">' + paras(x.a) + '</div>'); }).join('') + '</div>');
+      }).join('');
+    }).catch(function () {
+      document.getElementById('svc').innerHTML = '<p class="ans">Не удалось загрузить. Закройте и откройте приложение ещё раз.</p>';
+    });
+
+    // Заявка
+    var form = document.getElementById('form'), err = document.getElementById('err'), send = document.getElementById('send');
+    var phone = document.getElementById('f-phone'), share = document.getElementById('share');
+    var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user && user.first_name && /^[A-Za-zА-Яа-яЁё-]{2,40}$/.test(user.first_name)) document.getElementById('f-name').value = user.first_name;
+    if (tg && tg.requestContact && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9')) {
+      share.classList.add('on');
+      share.addEventListener('click', function () {
+        tg.requestContact(function (ok, res) {
+          var num = ok && res && res.responseUnsafe && res.responseUnsafe.contact && res.responseUnsafe.contact.phone_number;
+          if (num) { phone.value = (num.charAt(0) === '+' ? '' : '+') + num; share.querySelector('span').textContent = 'Получен ✓'; share.classList.add('got'); err.textContent = ''; }
+        });
+      });
+    }
+    async function request(options, url) {
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 18000);
+      try {
+        options.signal = controller.signal;
+        options.headers = { 'X-Requested-With': 'fetch' };
+        options.cache = 'no-store';
+        var response = await fetch(url, options);
+        return await response.json();
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function sendLead(fd) {
+      var endpoint = '/lead.php';
+      async function submitWithToken() {
+        var ticket = await request({}, endpoint + '?form_token=1');
+        if (!ticket.token) throw new Error(ticket.error || 'network');
+        fd.set('form_token', ticket.token);
+        return request({ method: 'POST', body: fd }, endpoint);
+      }
+      var result = await submitWithToken();
+      if (result.error === 'token') result = await submitWithToken();
+      if (result.error === 'wait') {
+        await new Promise(function (resolve) { setTimeout(resolve, 2100); });
+        result = await request({ method: 'POST', body: fd }, endpoint);
+      }
+      return result;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (send.disabled) return;
+      var digits = phone.value.replace(/\D/g, '');
+      if (!/^\+?[0-9 ()-]+$/.test(phone.value.trim()) || digits.length < 10 || digits.length > 15) {
+        err.textContent = 'Укажите телефон или отправьте его из Telegram.'; phone.focus(); return;
+      }
+      if (!document.getElementById('f-consent').checked) { err.textContent = 'Отметьте согласие — без него я не могу принять заявку.'; return; }
+      err.textContent = ''; send.disabled = true; send.textContent = 'Отправляю…';
+      var fd = new FormData();
+      fd.append('name', document.getElementById('f-name').value.trim());
+      fd.append('phone', phone.value.trim());
+      fd.append('topic','Обратный звонок');
+      fd.append('comment', document.getElementById('f-comment').value.trim());
+      fd.append('tg', user && user.username ? user.username : '');
+      fd.append('page', 'tg-app');
+      fd.append('consent', '1');
+      form.inert=true;
+      sendLead(fd)
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || 'send');
+          document.querySelector('#done p').textContent=j.duplicate?'Эта заявка уже принята.' : 'Позвоню с номера +7 926 397-77-75.';
+          form.style.display = 'none'; document.getElementById('done').classList.add('on');
+          try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); } catch (x) {}
+        })
+        .catch(function () { err.textContent = 'Не получилось отправить. Попробуйте ещё раз или позвоните: +7 926 397-77-75'; })
+        .then(function () { form.inert=false; send.disabled = false; send.textContent = 'Отправить заявку'; });
+    });
+    document.querySelector('#done .again').addEventListener('click', function () {
+      document.getElementById('done').classList.remove('on'); form.style.display = ''; form.reset(); err.textContent='';
+    });
+  })();
+</script>
+<script>
+  // «Позвонить» в мини-приложении: Telegram на iPhone может не пропустить tel: — тогда окно с номером
+  (function () {
+    var tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+    var call = document.querySelector('[data-call]'), sheet = document.getElementById('sheet'), left = false;
+    if (!tg || !call) return;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; });
+    function open() { sheet.hidden = false; }
+    function close() { sheet.hidden = true; }
+    call.addEventListener('click', function (e) {
+      e.preventDefault(); left = false;
+      try { location.href = 'tel:+79263977775'; } catch (x) {}
+      setTimeout(function () { if (!left) open(); }, 1200);
+    });
+    // «Позвонить» в окне — обычная ссылка: общий обработчик откроет её через tg.openLink, страница сразу наберёт номер
+    document.getElementById('sh-close').addEventListener('click', close);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) close(); });
+    document.getElementById('sh-copy').addEventListener('click', function () {
+      var b = this, num = '+79263977775';
+      function ok() { b.textContent = 'Скопировано ✓'; try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {} setTimeout(function () { b.textContent = 'Скопировать номер'; }, 2500); }
+      function manual() { var r = document.createRange(); r.selectNodeContents(document.getElementById('sh-num')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Номер выделен — нажмите «Скопировать»'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(ok, manual); else manual();
+    });
+  })();
+</script>
+</body>
+</html>

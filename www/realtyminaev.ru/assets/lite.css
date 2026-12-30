@@ -1,0 +1,22 @@
+.rt-fold::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;color:var(--metal)}
+.rt-fold[aria-expanded=true]::after{rotate:45deg}
+.rt-fold:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ftr-bot a[href="/forma-96/"]{color:var(--metal-lite);text-underline-offset:4px}
+/* Согласие */
+#cookie{padding:12px 16px;gap:8px;max-width:380px;font-size:13px;line-height:1.4}
+#cookie .btn-row{display:flex;gap:6px;flex-wrap:wrap}
+#cookie .btn-sm{min-width:0;flex:auto;padding-inline:10px;height:44px;font-size:13px}
+@media(max-width:820px){
+ body:has(.hero) #cookie{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+ #cookie{max-width:none;bottom:calc(78px + env(safe-area-inset-bottom));inset-inline:10px;padding:10px 12px;gap:6px}
+ #cookie .btn-sm{padding-inline:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+.rt-fold::after{transition:rotate .22s var(--ease)}
+}
+/* На телефоне при первом визите выбор согласия идёт сразу после обложки. */
+@media(max-width:820px){
+ .hero-outer + #cookie{position:static;max-width:none;margin:14px var(--pad) 0;box-shadow:none}
+}
