@@ -47,10 +47,11 @@ with tempfile.TemporaryDirectory() as tmp:
   with urllib.request.urlopen(base+'/lead.php',b'website=spam') as r:pass
   assert not events
   (home/'site').symlink_to(web,target_is_directory=True)
-  for suite in ['browser','tools','smoke']:
+  for folder in ['qa','release']:(home/folder).mkdir()
+  for suite in ['smoke','browser','tools','motion']:
    subprocess.run(['node',root/'qa'/(suite+'.cjs'),base],cwd=home,check=True)
-  assert len(events)==3 and '@test_guard' in events[1]['text'] and 'Ипотека' in events[2]['text']
-  assert len(list(csv.reader((web.parent/'leads/leads.csv').open(),delimiter=';')))==3
+  assert len(events)==4 and "Тест главной" in events[3]["text"] and '@test_guard' in events[1]['text'] and 'Ипотека' in events[2]['text']
+  assert len(list(csv.reader((web.parent/'leads/leads.csv').open(),delimiter=';')))==4
   print('PASS test leads, Mini App and relay fallback')
  finally:
   server.terminate();server.wait();relay.shutdown()

@@ -1,20 +1,23 @@
 /* Общие эффекты используют тему страницы. Без скриптов весь контент виден. */
 @media (prefers-reduced-motion:no-preference) {
   @view-transition { navigation:auto }
-  ::view-transition-old(root) {animation:rm-out .16s ease-in both}
-  ::view-transition-new(root) {animation:rm-enter .3s var(--ease) both}
-  ::view-transition-group(article-cover) {animation-duration:.42s;animation-timing-function:var(--ease)}
+  ::view-transition-old(root) {animation:rm-out .19s ease-in both}
+  ::view-transition-new(root) {animation:rm-enter .38s var(--ease) both}
+  ::view-transition-group(article-cover) {animation-duration:.52s;animation-timing-function:var(--ease)}
   ::view-transition-image-pair(article-cover) {overflow:hidden;border-radius:14px}
   ::view-transition-old(article-cover),::view-transition-new(article-cover) {height:100%;object-fit:cover}
   @keyframes rm-out {to{opacity:0}}
   @keyframes rm-enter {from{opacity:0;translate:0 6px}}
-  @keyframes rm-rise {from{opacity:.35;translate:0 .32em;clip-path:inset(0 -5% 90%)}to{opacity:1;translate:0 0;clip-path:inset(-20% -5% -25%)}}
-  .hero .ln,.rm-line {animation:rm-rise .58s var(--ease) backwards;animation-delay:var(--delay,0ms)}
+  .rm-prepared:not(:focus-within,:target,.trust-thumb) {opacity:.4}
+  @keyframes rm-intro {from{opacity:.4;translate:0 6px}}
+  @keyframes rm-rise {from{opacity:.4;translate:0 .24em;clip-path:inset(0 -5% 90%)}to{opacity:1;translate:0 0;clip-path:inset(-20% -5% -25%)}}
+  .hero .ln,.rm-line {animation:rm-rise .76s cubic-bezier(.25,.1,.25,1) backwards;animation-delay:var(--delay,0ms)}
   .rm-line {display:inline-block;max-width:100%;overflow-wrap:anywhere}
-  .hero .ln-2 {--delay:75ms}
-  .hero-role,.hero-copy .lead,.hero-pills .pill,.docdlg[open],.lead-msg.ok:not(:empty),.lead-msg.err:not(:empty) {animation:rm-enter .36s var(--ease) backwards}
-  .hero-role {animation-delay:.12s}
-  .hero-copy .lead {animation-delay:.18s}
+  .hero .ln-2 {--delay:95ms}
+  .hero-role,.hero-copy .lead,.hero-pills .pill {animation:rm-intro .5s cubic-bezier(.25,.1,.25,1) backwards}
+  .docdlg[open],.lead-msg.ok:not(:empty),.lead-msg.err:not(:empty) {animation:rm-enter .36s var(--ease) backwards}
+  .hero-role {animation-delay:.16s}
+  .hero-copy .lead {animation-delay:.24s}
   .hero-pills .pill {animation-delay:var(--delay,.16s)}
   .hero-bg {overflow:hidden}
   @supports (animation-timeline:scroll()) {

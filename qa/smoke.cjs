@@ -10,15 +10,15 @@ p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
 p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+r.url())});
 await p.goto(base+'/');
 await p.evaluate(()=>document.fonts.ready);
-assert.deepEqual(await p.locator('.hero,#scenarios,#cases,#instrumenty,#attestat,#zayavka,.pstrip-sec,footer.ftr').evaluateAll(a=>a.map(e=>e.id||e.classList[0])),['hero','scenarios','cases','instrumenty','attestat','zayavka','ftr']);
+assert.deepEqual(await p.locator('.hero,#scenarios,#cases,#instrumenty,#attestat,#zayavka,.pstrip-sec,footer.ftr').evaluateAll(a=>a.map(e=>e.id||e.classList[0])),['hero','scenarios','cases','attestat','zayavka','ftr']);
 for(const width of [1440,1024,768,390,320]){
  await p.setViewportSize({width,height:900});
  const measure=await p.evaluate(()=>['.hero-role','.hero-copy .lead'].map(s=>{let e=document.querySelector(s),r=document.createRange();r.selectNodeContents(e);return [e.offsetWidth,...Array.from(r.getClientRects(),x=>Math.round(x.width))]}));
  console.log(width,measure);
  if(width===1440||width===390)await p.locator('.hero-copy').screenshot({path:'release/hero'+width+'.png'});
- assert(!await p.isVisible('.rt-grid'));
- await p.click('#rt-tab-steps');assert(await p.isVisible('.rt-grid'));await p.click('#rt-tab-steps');
- assert(!await p.isVisible('.rt-grid'));
+ assert.equal(await p.locator('#instrumenty,.rt-grid,.rm-tools,[href*="#instrumenty"]').count(),0);
+ assert.equal(await p.locator('#cases + #attestat').count(),1);
+ assert(!await p.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('/assets/tools.'))));
  {
   const id='b';
   assert(await p.evaluate(()=>{const blocks=[...document.querySelectorAll('.hero,#scenarios,#cases,#instrumenty,#attestat,#zayavka,.pstrip-sec,footer.ftr')];return blocks.every((e,i)=>e.offsetHeight>0&&(!i||e.getBoundingClientRect().top>=blocks[i-1].getBoundingClientRect().bottom-1))}));
@@ -30,11 +30,13 @@ await p.setViewportSize({width:1280,height:950});
 assert.equal(await p.locator('#scenarios a.tile').count(),6);
 assert.equal(await p.locator('.hero-pills a.pill').count(),5);
 assert.equal(await p.locator('.att-rows li:visible').count(),5);
-await p.focus('#rt-tab-loan');await p.keyboard.press('Enter');assert(await p.isVisible('#rt-panel-loan'));
 assert.equal(await p.innerText('#cases .btn'),'Проверить');
 assert.equal(await p.locator('#attestat .trust-head .lead').count(),0);
 assert.equal(await p.locator('#attestat .att-rows li').count(),5);
-assert.equal(await p.locator('#attestat .trust-cta a[href]').count(),1);
+assert.equal(await p.locator('#attestat .trust-cta a[data-goal="rgr_registry"][href]').count(),1);
+assert.equal(await p.locator('[data-goal="rgr_registry"] svg').count(),0);
+await p.goto(base+'/uslugi/pokupka-kvartiry/');
+await p.focus('#rt-tab-loan');await p.keyboard.press('Enter');assert(await p.isVisible('#rt-panel-loan'));
 const amt=async()=>Number((await p.innerText('.rt-data strong')).replace(/\D/g,''));
 assert.equal(await amt(),Math.round(10000000*.01/(1-1.01**-240)));
 await p.click('#rt-add');assert(await p.locator('#lc-comment').evaluate(el=>el===document.activeElement));assert((await p.inputValue('#lc-comment')).length>10);
@@ -47,24 +49,10 @@ await p.fill('#rt-years','1');assert.equal(await p.inputValue('#rt-slider'),'1')
 await p.fill('#rt-years','30');assert.equal(await amt(),27778);
 await p.fill('#rt-rate','101');assert(await p.isDisabled('#rt-add'));
 await p.click('#rt-tab-steps');
-const ids=await p.locator('#rt-scenario option').evaluateAll(a=>a.map(e=>e.value));assert.equal(ids.length,9);
-for(const id of ids){
- await p.selectOption('#rt-scenario',id);assert.equal(await p.innerText('.rt-data strong'),'0 из 12');
- assert.equal(await p.locator('#rt-list small,.rt-data p,.rt-transfer p:not(.rt-notice):visible').count(),0);
- assert.equal(await p.locator('#rt-list b:visible').count(),12);
- await p.locator('#rt-list input:visible').first().check();
- assert.equal(await p.innerText('.rt-data strong'),'1 из 12');
-}
-await p.selectOption('#rt-scenario','buy');assert.equal(await p.innerText('.rt-data strong'),'1 из 12');
-await p.click('#rt-tab-steps');assert(!await p.isVisible('#rt-list'));
-await p.click('#rt-tab-steps');assert.equal(await p.innerText('.rt-data strong'),'1 из 12');
-await p.fill('#lc-comment','Тест');
-await p.click('#rt-add');assert(await p.locator('#lc-comment').evaluate(el=>el===document.activeElement));assert((await p.inputValue('#lc-comment')).includes('Покупка квартиры'));
-assert((await p.inputValue('#lc-comment')).startsWith('Тест'));
-await p.locator('#rt-list input:visible').evaluateAll(a=>a.forEach(e=>{if(!e.checked)e.click()}));
-assert.equal(await p.innerText('.rt-data strong'),'12 из 12');
-assert.equal(await p.locator('.rt-data p').count(),0);
-console.log('PASS checklist and mortgage');
+assert.equal(await p.locator('#rt-list input:visible').count(),12);
+ await p.locator('#rt-list input:visible').evaluateAll(a=>a.forEach(e=>{if(!e.checked)e.click()}));
+ assert.equal(await p.innerText('.rt-data strong'),'12 из 12');
+ console.log('PASS checklist and mortgage');
 await p.goto(base+'/slozhnye-sdelki/');
 for(const width of [1440,1024,768,390,320]){
  await p.setViewportSize({width,height:900});
@@ -81,6 +69,7 @@ let pages=0,tools=0,forms=0;
 for(const file of fs.readdirSync('site',{recursive:true}).filter(x=>x.endsWith('.html'))){
  const html=fs.readFileSync('site/'+file,'utf8');
  if(!html.includes('class="quick-lead"'))continue;
+ assert(!html.includes('<aside class="wrap rm-guide">'),file);
  const kept=file==='index.html'||file==='kontakty/index.html'||/^uslugi\/[^/]+\/index.html$/.test(file);
  forms+=Number(kept);
  await p.goto(base+'/'+file.replace(/index.html$/,''));pages++;
@@ -92,7 +81,7 @@ for(const file of fs.readdirSync('site',{recursive:true}).filter(x=>x.endsWith('
  assert.equal(await p.locator('form.lead-c--dark').count(),+kept,file);
  assert.equal(await p.getAttribute('.quick-lead','href'),kept?'#zayavka':'/kontakty/#zayavka',file);
  if(kept)assert(await p.locator('form.lead-c--dark').evaluate(e=>getComputedStyle(e).backgroundImage.includes('radial-gradient')),file);
- const scenario={'index.html':'all','uslugi/pokupka-kvartiry/index.html':'buy','uslugi/novostrojki/index.html':'new','uslugi/prodazha-kvartiry/index.html':'sell'}[file];
+ const scenario={'uslugi/pokupka-kvartiry/index.html':'buy','uslugi/novostrojki/index.html':'new','uslugi/prodazha-kvartiry/index.html':'sell'}[file];
  assert.equal(await p.locator('#instrumenty').count(),scenario?1:0,file);
  if(!scenario){assert(!html.includes('/assets/tools.'),file);continue}
  tools++;
@@ -136,6 +125,6 @@ for(const [slug,topic] of [['prodazha-kvartiry','Продажа квартиры
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 }
 await p.goto(base+'/statyi/');await p.click('.quick-lead');await p.waitForURL(base+'/kontakty/#zayavka');assert.equal(await p.inputValue('#lc-comment'),'');
-console.log('PASS equal buttons, links, both transfers');assert.equal(tools,4);assert.equal(errors.length,0);
+console.log('PASS equal buttons, links, both transfers');assert.equal(tools,3);assert.equal(errors.length,0);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

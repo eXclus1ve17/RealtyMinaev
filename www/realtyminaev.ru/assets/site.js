@@ -291,13 +291,14 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const active = new Set();
   const counters = new Map();
-  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  const ease = 'cubic-bezier(.25,.1,.25,1)';
   let observer, progress, frame = 0, pointerFrame = 0;
   const story = document.querySelector('article .post-text')?.closest('article');
   const cover = story?.querySelector('picture');
 
   function stop() {
     observer?.disconnect();
+    all('.rm-prepared').forEach(el=>el.classList.remove('rm-prepared'));
     active.forEach(animation => animation.cancel());
     counters.forEach((value,node) => { node.textContent=value; });
     counters.clear();
@@ -318,7 +319,7 @@
     counters.set(el,text);
     function tick(now) {
       if (!counters.has(el)) return;
-      const t=Math.max(0,Math.min(1,(now-start)/820));
+      const t=Math.max(0,Math.min(1,(now-start)/1100));
       el.textContent=text.replace(number[0],Math.round(end*(1-(1-t)**3)));
       if (t<1) requestAnimationFrame(tick);
       else counters.delete(el);
@@ -328,20 +329,42 @@
 
   function enter(entries) {
     const order=new Map();
+    const headings=new Set();
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
       const el=entry.target;
+      if (!entry.isIntersecting) {
+        // До появления за нижним краем подготовить блок без вспышки текста.
+        if (entry.boundingClientRect.top >= innerHeight && !reduced.matches)
+          el.classList.add('rm-prepared');
+        continue;
+      }
+      el.classList.remove('rm-prepared');
       observer.unobserve(el);
       if (reduced.matches || el.matches(':focus-within,:target')) continue;
-      const n=order.get(el.parentElement)||0;
-      order.set(el.parentElement,n+1);
       const stat=el.querySelector('.stat b');
       if (stat) count(stat);
       // Сразу показываем обложки и текст первого экрана.
       if (entry.boundingClientRect.top < innerHeight*.65 && scrollY<1) continue;
-      const start=el.matches('.trust-thumb') ? {clipPath:'inset(0 95% 0 0)'} :
-        {opacity:.25,translate:el.matches('.cx,.algo-step')?'-12px 0':'0 16px'};
-      const animation=el.animate([start,{}],{duration:480,delay:Math.min(n,4)*48,easing:ease,fill:'backwards'});
+      // Когда заголовок и карточки входят вместе, заголовок начинает первым.
+      const section=el.closest('.section');
+      const heading=el.matches('.h2');
+      if (heading && section) headings.add(section);
+      const n=order.get(el.parentElement)||0;
+      order.set(el.parentElement,n+1);
+      const delay=heading ? 0 : Math.min(n,4)*75+(headings.has(section)?75:0);
+      const certificate=el.matches('.trust-thumb') && el.querySelector('img');
+      const start=certificate ? {opacity:0,translate:'0 8px'} :
+        {opacity:.4,translate:el.matches('.cx,.algo-step')?'-8px 0':'0 12px'};
+      const animation=el.animate([start,{}],{
+        duration:certificate ? 950 : 700,delay,easing:ease,fill:'backwards'
+      });
+      // Не расходуем время появления аттестата, пока загружается миниатюра.
+      if (certificate && certificate.decode) {
+        animation.pause();
+        const resume=()=>{if (animation.playState==='paused') animation.play();};
+        certificate.decode().then(resume,resume);
+        el.addEventListener('focus',()=>{if (active.has(animation)) animation.finish();},{once:true});
+      }
       active.add(animation);
       animation.onfinish=animation.oncancel=()=>active.delete(animation);
     }
@@ -370,7 +393,7 @@
       queueProgress();
     }
     if (!window.IntersectionObserver || !Element.prototype.animate) return;
-    observer=new IntersectionObserver(enter,{rootMargin:'0px 0px -3% 0px'});
+    observer=new IntersectionObserver(enter,{rootMargin:'0px 0px -44px 0px'});
     all('.pair,.algo-step,.cards > .card,.post,.case,.cx,.tile,.stat,.faq > details,.check > a,.checks > li,.algo-out li,.att-rows > li,.ch,.trust-thumb,.pstrip,.section .h2,.lead-c-txt,.lead-direct').forEach(el=>observer.observe(el));
   }
 
@@ -396,12 +419,12 @@
     const offsets=words.map(word=>word.offsetTop);
     words.forEach((word,i)=>{
       if (offsets[i]>y+4) {line++;y=offsets[i];}
-      word.style.setProperty('--delay',Math.min(4,line)*65+'ms');
+      word.style.setProperty('--delay',Math.min(4,line)*80+'ms');
     });
     // После входа возвращаем естественный перенос текста при изменении ширины.
-    setTimeout(()=>{words.forEach(word=>word.replaceWith(word.textContent));title.normalize();},950);
+    setTimeout(()=>{words.forEach(word=>word.replaceWith(word.textContent));title.normalize();},1200);
   }
-  all('.hero-pills .pill').forEach((el,i)=>el.style.setProperty('--delay',140+i*46+'ms'));
+  all('.hero-pills .pill').forEach((el,i)=>el.style.setProperty('--delay',165+i*56+'ms'));
   all('.post picture').forEach(el=>{
     el.closest('a')?.addEventListener('click',e=>{
       if (reduced.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
