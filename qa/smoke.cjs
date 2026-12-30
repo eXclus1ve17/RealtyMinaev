@@ -65,21 +65,39 @@ for(const width of [1440,1024,768,390,320]){
  }
 }
 
+await p.setViewportSize({width:393,height:626});
+await p.goto(base+'/');
+await p.evaluate(()=>document.fonts.ready);
+const dock=p.locator('[data-contact]');
+await dock.waitFor();
+assert(await p.evaluate(()=>document.querySelector('.hero-pills>a:last-child').getBoundingClientRect().bottom < document.querySelector('[data-contact]').getBoundingClientRect().top));
+await dock.locator('summary').click();
+assert.deepEqual((await dock.locator('.mobile-links a:visible').allTextContents()).map(t=>t.trim()),['Telegram','WhatsApp','MAX']);
+await p.keyboard.press('Escape');
+assert.equal(await dock.locator('details[open]').count(),0);
+const consent=p.locator('.lead-check input');
+assert(await consent.evaluate(e=>e.required && !e.checked && e.validity.valueMissing));
+await consent.click();
+assert(await consent.isChecked());
+assert.equal((await consent.boundingBox()).width,24);
+await consent.press('Space');
+assert(!await consent.isChecked());
+await p.setViewportSize({width:320,height:900});
 let pages=0,tools=0,forms=0;
 for(const file of fs.readdirSync('site',{recursive:true}).filter(x=>x.endsWith('.html'))){
  const html=fs.readFileSync('site/'+file,'utf8');
- if(!html.includes('class="quick-lead"'))continue;
+ if(!html.includes('data-contact')||!html.includes('class="burger'))continue;
  assert(!html.includes('<aside class="wrap rm-guide">'),file);
  const kept=file==='index.html'||file==='kontakty/index.html'||/^uslugi\/[^/]+\/index.html$/.test(file);
  forms+=Number(kept);
  await p.goto(base+'/'+file.replace(/index.html$/,''));pages++;
  assert.equal(await p.locator('.variants,#rm-contact,.rm-dock').count(),0,file);
  assert.equal(await p.locator('#zayavka .lead-direct a').count(),kept?3:0,file);
- assert.equal(await p.locator('.sticky-bar a').count(),5,file);
+ assert.equal(await p.locator('.sticky-bar a').count(),4,file);
  assert.equal(await p.locator('header a[href^="tel:"]').count(),1,file);
  assert.equal(await p.locator('header .wr-pop a').count(),3,file);
  assert.equal(await p.locator('form.lead-c--dark').count(),+kept,file);
- assert.equal(await p.getAttribute('.quick-lead','href'),kept?'#zayavka':'/kontakty/#zayavka',file);
+ assert.equal(await p.locator('.quick-lead').count(),0,file);
  if(kept)assert(await p.locator('form.lead-c--dark').evaluate(e=>getComputedStyle(e).backgroundImage.includes('radial-gradient')),file);
  const scenario={'uslugi/pokupka-kvartiry/index.html':'buy','uslugi/novostrojki/index.html':'new','uslugi/prodazha-kvartiry/index.html':'sell'}[file];
  assert.equal(await p.locator('#instrumenty').count(),scenario?1:0,file);
@@ -96,7 +114,7 @@ for(const file of fs.readdirSync('site',{recursive:true}).filter(x=>x.endsWith('
  assert(!/Замените пример|Отмечайте выполненные|Следующий шаг/.test(await p.textContent('#instrumenty')));
  assert.equal(await p.locator('[data-list="'+(scenario==='all'?'buy':scenario)+'"] input:visible').count(),12);
 }
-console.log({pages,tools,forms,errors:errors.slice(0,5)});assert.equal(pages,24);assert.equal(forms,8);
+console.log({pages,tools,forms,errors:errors.slice(0,5)});assert.equal(pages,26);assert.equal(forms,8);
 for(const [url,pair] of [['/','.hero-top .hero-actions'],['/slozhnye-sdelki/','.hdr-act']]){
  await p.goto(base+url);await p.evaluate(()=>document.fonts.ready);
  for(const width of [1440,1180,1060,1025,960,821]){
@@ -124,7 +142,7 @@ for(const [slug,topic] of [['prodazha-kvartiry','Продажа квартиры
  const value=await p.inputValue('#lc-comment');assert(value.includes('1 из 12')&&value.includes(topic),value);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
 }
-await p.goto(base+'/statyi/');await p.click('.quick-lead');await p.waitForURL(base+'/kontakty/#zayavka');assert.equal(await p.inputValue('#lc-comment'),'');
+await p.goto(base+'/statyi/');await p.click('[data-contact] summary');assert.equal(await p.locator('.mobile-links a:visible').count(),3);
 console.log('PASS equal buttons, links, both transfers');assert.equal(tools,3);assert.equal(errors.length,0);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

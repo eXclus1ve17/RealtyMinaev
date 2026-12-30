@@ -86,7 +86,7 @@
 
 // Заявка «Перезвоните мне»: отправка без перезагрузки, цель Метрики lead_form.
 (function () {
-  if(document.querySelector('.quick-lead')){
+  if(document.querySelector('[data-contact]')){
     function draft(){
       const subject=document.querySelector('h1')?.textContent.replace(/\s+/g,' ').trim() || document.title;
       const text='Здравствуйте, Дмитрий! '+(location.pathname==='/'||location.pathname==='/kontakty/'?'Хочу обсудить сделку с недвижимостью.':'У меня вопрос по теме «'+subject+'».');
@@ -115,12 +115,6 @@
     f.page.value = location.pathname;
     f.topic.value = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : document.title;
     const contact=f.elements.phone, error=f.querySelector('#contact-error');
-    const bar=document.querySelector('.sticky-bar');
-    if(bar && window.IntersectionObserver){
-      new IntersectionObserver(entries=>{
-        bar.classList.toggle('form-visible',entries[0].isIntersecting);
-      },{rootMargin:'-65px 0px -70px'}).observe(f);
-    }
     f.addEventListener('input',()=>{
       if(pending)return;
       f.querySelector('.lead-msg').textContent='';

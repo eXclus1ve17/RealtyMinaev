@@ -297,11 +297,5 @@
   });
 
   root.hidden=false;
-  const sticky=document.querySelector('.sticky-bar');
-  if(sticky && window.IntersectionObserver){
-    new IntersectionObserver(([entry])=>{
-      sticky.classList.toggle('tools-visible',entry.isIntersecting);
-    },{rootMargin:'-70px 0px -24px'}).observe(grid);
-  }
   if(location.hash==='#instrumenty')root.scrollIntoView({behavior:'instant'});
 })();

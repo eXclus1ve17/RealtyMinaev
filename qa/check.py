@@ -73,6 +73,7 @@ function curl_exec($c){return file_get_contents(__DIR__.'/fixture.html');}
   fixture.write_text('<html><body>'+''.join(f'<div data-post="{channel}/{i}"><div class="tgme_widget_message_text">Новость {i}<br>Пример публикации.</div><time datetime="2026-12-29T13:00:00+03:00"></time></div>' for i in range(end-4,end+1))+'</body></html>')
   subprocess.run(cmd,check=True)
  index=(web/'statyi/index.html').read_text()
+ assert all('data-contact' in h and 'quick-lead' not in h for h in [index,(web/'statyi/post-56/index.html').read_text()])
  assert index.count('class="post"')==5 and '/statyi/post-51/' in index and '/statyi/post-56/' in index
  assert 'post-56/' in (web/'sitemap.xml').read_text()
  fixture.write_text('<html></html>')

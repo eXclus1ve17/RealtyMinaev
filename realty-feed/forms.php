@@ -43,7 +43,6 @@ HTML;
     elseif ($old) $html=str_replace($old[0],$form,$html);
     else $html=str_replace('<footer class="ftr">','<section class="section lead-sec" id="zayavka"><div class="wrap">'.$form.'</div></section><footer class="ftr">',$html);
     if (!str_contains($html,'/assets/lead.css')) $html=str_replace('</head>','<link rel="stylesheet" href="'.versioned('/assets/lead.css').'"></head>',$html);
-    if (!str_contains($html,'class="quick-lead"')) $html=preg_replace('~(<nav class="sticky-bar"[^>]*>\s*)<a class="call"~','$1<a class="quick-lead" href="#zayavka" data-goal="open_form">Заявка</a><a class="call" aria-label="Позвонить"',$html);
     if (!$inline) $html=str_replace('href="#zayavka"','href="/kontakty/#zayavka"',$html);
     return $html;
 }

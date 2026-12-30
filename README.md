@@ -1,4 +1,4 @@
-# RealtyMinaev 2.1 Lite · SEO
+# RealtyMinaev 2.1 Lite Mobile · SEO
 
 Интерфейс соответствует выпуску от 30 декабря 2026 года. В репозитории сохранены обезличенные настройки обработчиков и документов. Корень сайта — [www/realtyminaev.ru](www/realtyminaev.ru/). Генератор публикаций и инструменты обслуживания хранятся отдельно. Публикация этого репозитория не обновляет хостинг.
 
@@ -22,6 +22,7 @@ php -d sendmail_path=/usr/bin/false -S 127.0.0.1:8780 -t www/realtyminaev.ru
 |---|---|
 | `index.html` | Главная, первый экран, навигация, стили и сценарии |
 | `assets/site.css`, `assets/lite.css`, `assets/motion.css`, `assets/site.js` | Сетка, эффекты, мобильное меню, доступность и события |
+| `assets/mobile.css`, `assets/mobile.js` | Компактная панель «Позвонить» и «Написать», выбор Telegram, WhatsApp и MAX, оформление согласия, контрастное меню |
 | `assets/tools.*` | Ипотека, чек-листы и перенос результатов в заявку |
 | `assets/lead.css`, `lead.php` | Форма и серверная защита от спама |
 | `card/`, `card/app/`, `contact.php` | Визитка, Mini App и опциональная отправка контакта в Telegram |
